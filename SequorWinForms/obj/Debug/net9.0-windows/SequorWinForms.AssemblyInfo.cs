@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SequorWinForms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cdad301cc8ac736972750860295c6abf237bdc12")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b500e5d216c4e5a4f2dac3a86d0bbd051555455c")]
 [assembly: System.Reflection.AssemblyProductAttribute("SequorWinForms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SequorWinForms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

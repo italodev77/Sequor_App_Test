@@ -1,5 +1,6 @@
-using System;
-using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using System.Configuration;
+using SequorWinForms.Services;
 
 namespace SequorWinForms
 {
@@ -9,7 +10,23 @@ namespace SequorWinForms
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+
+            var services = new ServiceCollection();
+
+            string apiBaseUrl = ConfigurationManager.AppSettings["ApiBaseUrl"]!;
+
+            services.AddHttpClient<IOrdersApiService, OrdersApiService>(client =>
+            {
+                client.BaseAddress = new Uri(apiBaseUrl);
+            });
+
+            services.AddTransient<MainForm>();
+
+            using (var serviceProvider = services.BuildServiceProvider())
+            {
+                var form = serviceProvider.GetRequiredService<MainForm>();
+                Application.Run(form);
+            }
         }
     }
 }

@@ -1,7 +1,4 @@
-﻿// =============================
-// MainForm.cs (lógica ajustada)
-// =============================
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using SequorWinForms.Models;
 using SequorWinForms.Services;
 
@@ -9,14 +6,16 @@ namespace SequorWinForms
 {
     public partial class MainForm : Form
     {
-        private readonly ApiService _api = new();
+        private readonly IOrdersApiService _ordersApi;
         private readonly Stopwatch _cycleWatch = new();
         private Order? _selectedOrder;
-        private System.Windows.Forms.Timer _uiTimer = new();
+        private readonly System.Windows.Forms.Timer _uiTimer = new();
 
-        public MainForm()
+        public MainForm(IOrdersApiService ordersApi)
         {
             InitializeComponent();
+
+            _ordersApi = ordersApi;
 
             btnLoadOrders.Click += async (_, __) => await LoadOrdersAsync();
             cmbOrders.SelectedIndexChanged += (_, __) => OnOrderSelected();
@@ -34,7 +33,7 @@ namespace SequorWinForms
                 ToggleUi(false);
                 lblApiStatus.Text = "Status: carregando ordens...";
 
-                var resp = await _api.GetOrdersAsync();
+                var resp = await _ordersApi.GetOrdersAsync();
                 cmbOrders.DataSource = null;
                 cmbOrders.DisplayMember = nameof(Order.OrderNumber);
                 cmbOrders.ValueMember = null; // mantém o objeto inteiro
@@ -146,7 +145,7 @@ namespace SequorWinForms
                 };
 
                 lblApiStatus.Text = "Status: enviando apontamento...";
-                var result = await _api.SetProductionAsync(req);
+                var result = await _ordersApi.SetProductionAsync(req);
                 if (result != null)
                 {
                     lblApiStatus.Text = $"Status: {result.Status} – {result.Type} – {result.Description}";
@@ -191,7 +190,7 @@ namespace SequorWinForms
             {
                 ToggleUi(false);
                 lblApiStatus.Text = "Status: consultando apontamentos...";
-                var resp = await _api.GetProductionAsync(txtEmail.Text.Trim());
+                var resp = await _ordersApi.GetProductionAsync(txtEmail.Text.Trim());
                 dgvProductions.DataSource = resp?.Productions ?? new List<ProductionRecord>();
                 lblApiStatus.Text = $"Status: {(resp?.Productions.Count ?? 0)} apontamentos.";
             }
