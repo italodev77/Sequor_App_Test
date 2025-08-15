@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace SequorWinForms.Models
 {
     public class GetOrdersResponse
     {
-        public List<Order> orders { get; set; }
-    }   
+        [JsonPropertyName("orders")] public List<Order> Orders { get; set; } = new();
+    }
 }
