@@ -11,9 +11,8 @@ namespace SequorWinForms.Services
 {
     public class ApiService
     {
-        // Troque aqui para usar o ambiente de demonstração do PDF, se preferir
         
-        public const string ApiBaseUrl = "http://localhost:5115"; // sua API local
+        public const string ApiBaseUrl = "http://localhost:5115";
 
         private readonly HttpClient _http;
         private readonly JsonSerializerOptions _json;

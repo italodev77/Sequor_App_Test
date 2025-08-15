@@ -1,2 +1,20 @@
-# Ignorar pasta do Visual Studio
+# Build results
+bin/
+obj/
+Debug/
+Release/
+*.exe
+*.dll
+*.pdb
+
+# VS/VSCode
 .vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Resharper / Rider
+_ReSharper*/
+*.DotSettings.user
