@@ -78,13 +78,15 @@ namespace SequorWinForms
             UpdateCycleInfo();
         }
 
-        private void LoadProductImage(string? imagePayload)
+        private async void LoadProductImage(string? imagePayload)
         {
             picProduct.Image = null;
             if (string.IsNullOrWhiteSpace(imagePayload)) return;
+
             try
             {
                 byte[] bytes;
+
                 if (imagePayload.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
                 {
                     var hex = imagePayload[2..];
@@ -92,15 +94,26 @@ namespace SequorWinForms
                         .Select(i => Convert.ToByte(hex.Substring(i * 2, 2), 16))
                         .ToArray();
                 }
+                else if (imagePayload.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                {
+                    using var client = new HttpClient();
+                    bytes = await client.GetByteArrayAsync(imagePayload);
+                }
                 else
                 {
                     bytes = Convert.FromBase64String(imagePayload);
                 }
+
                 using var ms = new MemoryStream(bytes);
                 picProduct.Image = Image.FromStream(ms);
             }
-            catch { }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao carregar imagem: {ex.Message}");
+            }
         }
+
+
 
         private void UpdateCycleInfo()
         {

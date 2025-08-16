@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SequorWinForms.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +12,6 @@ namespace SequorWinForms.Services
         Task<GetOrdersResponse?> GetOrdersAsync(CancellationToken ct = default);
         Task<SetProductionResponse?> SetProductionAsync(SetProductionRequest request, CancellationToken ct = default);
         Task<GetProductionResponse?> GetProductionAsync(string email, CancellationToken ct = default);
-    }
+    }   
 
 }

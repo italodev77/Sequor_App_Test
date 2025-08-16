@@ -3,7 +3,7 @@ using SequorWinForms.Services;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-public class ProductsApiService : IProductionsApiService
+public class ProductsApiService : IProductionsApiService    
 {
     private readonly HttpClient _http;
     private readonly JsonSerializerOptions _json;
