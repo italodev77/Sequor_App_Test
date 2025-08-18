@@ -62,8 +62,15 @@ namespace SequorWinForms
                 cmbMaterials.DisplayMember = nameof(Material.MaterialDescription);
                 cmbMaterials.ValueMember = nameof(Material.MaterialCode);
 
+     
+                dgvMaterials.DataSource = null;
+                dgvMaterials.DataSource = _selectedOrder.Materials;
+
                 lblProduct.Text = $"Produto: {_selectedOrder.ProductCode} – {_selectedOrder.ProductDescription} (Ciclo: {_selectedOrder.CycleTime}s)";
                 LoadProductImage(_selectedOrder.Image);
+
+                
+                lblQuantityValue.Text = _selectedOrder.Quantity.ToString("N2");
 
                 _cycleWatch.Reset();
                 _cycleWatch.Start();
@@ -73,12 +80,15 @@ namespace SequorWinForms
             {
                 lblProduct.Text = "Produto: -";
                 cmbMaterials.DataSource = new List<Material>();
+                dgvMaterials.DataSource = null;
+
+                lblQuantityValue.Text = "-";
             }
 
             UpdateCycleInfo();
         }
 
-        private async void LoadProductImage(string? imagePayload)
+        private async void LoadProductImage(string? imagePayload) //imagens via api
         {
             picProduct.Image = null;
             if (string.IsNullOrWhiteSpace(imagePayload)) return;
@@ -112,8 +122,6 @@ namespace SequorWinForms
                 MessageBox.Show($"Erro ao carregar imagem: {ex.Message}");
             }
         }
-
-
 
         private void UpdateCycleInfo()
         {
@@ -152,7 +160,7 @@ namespace SequorWinForms
                     Order = _selectedOrder.OrderNumber,
                     ProductionDate = dt.ToString("yyyy-MM-dd"),
                     ProductionTime = dt.ToString("HH:mm:ss"),
-                    Quantity = (double)numQuantity.Value,
+                    Quantity = _selectedOrder.Quantity,
                     MaterialCode = selectedMaterial.MaterialCode,
                     CycleTime = Math.Round(_cycleWatch.Elapsed.TotalSeconds, 1)
                 };
@@ -185,7 +193,7 @@ namespace SequorWinForms
 
         private void ClearFormAfterSuccess()
         {
-            numQuantity.Value = 0;
+            lblQuantityValue.Text = "-";
             cmbMaterials.SelectedIndex = -1;
             _cycleWatch.Reset();
             _uiTimer.Stop();
